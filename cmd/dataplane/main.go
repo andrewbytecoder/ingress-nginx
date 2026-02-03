@@ -38,7 +38,7 @@ import (
 
 func main() {
 	klog.InitFlags(nil)
-
+	// 打印版本信息
 	fmt.Println(version.String())
 	var err error
 	showVersion, conf, err := ingressflags.ParseFlags()

@@ -46,7 +46,7 @@ import (
 func ParseFlags() (bool, *controller.Configuration, error) {
 	var (
 		flags = pflag.NewFlagSet("", pflag.ExitOnError)
-
+		// apiserverHost is the URL of the Kubernetes API server
 		apiserverHost = flags.String("apiserver-host", "",
 			`Address of the Kubernetes API server.
 Takes the form "protocol://address:port". If not specified, it is assumed the
@@ -58,17 +58,17 @@ only when the flag --apiserver-host is specified.`)
 
 		kubeConfigFile = flags.String("kubeconfig", "",
 			`Path to a kubeconfig file containing authorization and API server information.`)
-
+		// 当没有匹配任何服务的时候，使用这个默认的default Svc
 		defaultSvc = flags.String("default-backend-service", "",
 			`Service used to serve HTTP requests not matching any known server name (catch-all).
 Takes the form "namespace/name". The controller configures NGINX to forward
 requests to the first port of this Service.`)
-
+		// notion 被参数  --controller-class 顶替了
 		ingressClassAnnotation = flags.String("ingress-class", ingressclass.DefaultAnnotationValue,
 			`[IN DEPRECATION] Name of the ingress class this controller satisfies.
 The class of an Ingress object is set using the annotation "kubernetes.io/ingress.class" (deprecated).
 The parameter --controller-class has precedence over this.`)
-
+		// ingress 控制器
 		ingressClassController = flags.String("controller-class", ingressclass.DefaultControllerName,
 			`Ingress Class Controller value this Ingress satisfies.
 The class of an Ingress object is set using the field IngressClassName in Kubernetes clusters version v1.19.0 or higher. The .spec.controller value of the IngressClass
